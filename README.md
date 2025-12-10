@@ -177,3 +177,26 @@ Supprime App.tsx et crée la structure app/ avec _layout.tsx et index.tsx.
 Le header de la Stack doit être masqué (headerShown: false).
 Déplace l'import global.css et StatusBar dans le root layout.
 ```
+
+### 4. Composition et refactoring
+
+```
+Refactore HomeScreen en appliquant les patterns de composition React :
+
+**Composants à extraire :**
+- ScreenContainer : container réutilisable avec le layout commun (bg, padding, flex-1), accepte children et une prop "centered" optionnelle
+- LoadingView : compose ScreenContainer avec ActivityIndicator centré
+- SectionHeader : composant pour les titres de section (accepte title en prop)
+- MovieCard : carte film réutilisable avec forwardRef pour le focus web (props: movie, width, height, isFocused, onPress, onFocus, onBlur, onKeyDown, style)
+- MovieGrid : grille web avec ScrollView, gestion du focus et navigation clavier
+- MovieList : liste native avec FlatList simple
+
+**Hook à extraire :**
+- useMovies : custom hook qui retourne { movies, loading, error } et encapsule toute la logique de fetch
+
+**Objectif :**
+- HomeScreen ne doit plus que orchestrer les composants (< 40 lignes)
+- Chaque composant a une seule responsabilité
+- Pattern children pour la composition (ScreenContainer)
+- Séparation claire : présentation (composants) vs logique (hooks)
+```
