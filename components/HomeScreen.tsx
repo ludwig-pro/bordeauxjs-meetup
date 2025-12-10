@@ -43,8 +43,8 @@ export default function HomeScreen() {
     ? Math.max(
         1,
         Math.floor(
-          (screenWidth - CONTAINER_PADDING * 2) / (WEB_ITEM_WIDTH + ITEM_GAP),
-        ),
+          (screenWidth - CONTAINER_PADDING * 2) / (WEB_ITEM_WIDTH + ITEM_GAP)
+        )
       )
     : 1;
 
@@ -97,47 +97,44 @@ export default function HomeScreen() {
   };
 
   // Handle keyboard navigation for grid
-  const handleKeyDown = useCallback(
-    (event: React.KeyboardEvent, currentIndex: number) => {
-      if (!isWeb) return;
+  const handleKeyDown = (event: React.KeyboardEvent, currentIndex: number) => {
+    if (!isWeb) return;
 
-      let nextIndex: number | null = null;
+    let nextIndex: number | null = null;
 
-      switch (event.key) {
-        case "ArrowLeft":
-          if (currentIndex > 0) {
-            nextIndex = currentIndex - 1;
-          }
-          break;
-        case "ArrowRight":
-          if (currentIndex < movies.length - 1) {
-            nextIndex = currentIndex + 1;
-          }
-          break;
-        case "ArrowUp":
-          if (currentIndex >= numColumns) {
-            nextIndex = currentIndex - numColumns;
-          }
-          break;
-        case "ArrowDown":
-          if (currentIndex + numColumns < movies.length) {
-            nextIndex = currentIndex + numColumns;
-          }
-          break;
-        default:
-          return;
-      }
-
-      if (nextIndex !== null) {
-        event.preventDefault();
-        const nextItem = itemRefs.current.get(nextIndex);
-        if (nextItem) {
-          (nextItem as unknown as HTMLElement).focus?.();
+    switch (event.key) {
+      case "ArrowLeft":
+        if (currentIndex > 0) {
+          nextIndex = currentIndex - 1;
         }
+        break;
+      case "ArrowRight":
+        if (currentIndex < movies.length - 1) {
+          nextIndex = currentIndex + 1;
+        }
+        break;
+      case "ArrowUp":
+        if (currentIndex >= numColumns) {
+          nextIndex = currentIndex - numColumns;
+        }
+        break;
+      case "ArrowDown":
+        if (currentIndex + numColumns < movies.length) {
+          nextIndex = currentIndex + numColumns;
+        }
+        break;
+      default:
+        return;
+    }
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      const nextItem = itemRefs.current.get(nextIndex);
+      if (nextItem) {
+        (nextItem as unknown as HTMLElement).focus?.();
       }
-    },
-    [movies.length, numColumns],
-  );
+    }
+  };
 
   const renderItem = ({ item, index }: { item: Movie; index: number }) => {
     const isFocused = focusedIndex === index;

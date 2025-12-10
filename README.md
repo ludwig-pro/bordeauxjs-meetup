@@ -167,3 +167,13 @@ Mets à jour HomeScreen pour afficher une grille de films :
 
 Utilise Platform.OS === "web" pour détecter la plateforme.
 ```
+
+### 3. Expo Router
+
+```
+Configure expo-router pour ce projet avec une navigation Stack.
+HomeScreen doit être la route par défaut (index) et la seule route pour l'instant.
+Supprime App.tsx et crée la structure app/ avec _layout.tsx et index.tsx.
+Le header de la Stack doit être masqué (headerShown: false).
+Déplace l'import global.css et StatusBar dans le root layout.
+```
