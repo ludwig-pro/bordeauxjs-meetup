@@ -200,3 +200,41 @@ Refactore HomeScreen en appliquant les patterns de composition React :
 - Pattern children pour la composition (ScreenContainer)
 - Séparation claire : présentation (composants) vs logique (hooks)
 ```
+
+### 5. Details screen
+
+```
+Crée un écran DetailsScreen accessible via la navigation Stack quand l'utilisateur appuie sur un film.
+
+**Route :**
+- Créer app/movie/[id].tsx comme route dynamique expo-router
+- Utiliser useLocalSearchParams() pour récupérer les paramètres
+
+**Composant DetailsScreen :**
+- Props : banner (image URL), title, description, videoUrl
+- Image de fond plein écran avec poster_16x9 (expo-image)
+- Zone de texte en bas avec BlurView (expo-blur, intensity=50, tint="dark")
+- LinearGradient par-dessus le blur : transparent en haut → noir en bas (rgba(0,0,0,0.9))
+- Le blur+gradient ne couvre que la zone du texte, pas tout l'écran
+- Titre et description positionnés en bas de l'écran (blanc sur fond flou)
+- Utiliser useSafeAreaInsets() pour le padding bottom (respecter les encoches)
+- Deux boutons côte à côte sous la description :
+  - "Play" : fond blanc, texte noir
+  - "Add to Watchlist" : fond gris (bg-gray-700), texte blanc
+  - Les deux boutons loggent un message dans la console au press
+
+**Navigation :**
+- Dans _layout.tsx, configurer Stack.Screen pour movie/[id] avec :
+  - headerShown: true, headerTransparent: true, headerTitle: ""
+  - headerTintColor: "white" pour le bouton back blanc
+  - headerBackTitle: "Back"
+- HomeScreen garde headerShown: false
+
+**Navigation depuis HomeScreen :**
+- Remplacer le console.log par router.push() avec les paramètres du film
+- Passer : id, title, description, banner (poster_16x9), videoUrl (sources[0].url)
+
+**Interface Movie à étendre :**
+- Ajouter description: string
+- Ajouter sources: { type: string; url: string }[]
+```

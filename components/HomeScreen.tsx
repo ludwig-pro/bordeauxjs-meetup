@@ -9,6 +9,7 @@ import {
   View,
 } from "react-native";
 import { Image } from "expo-image";
+import { router } from "expo-router";
 
 const API_URL =
   "https://raw.githubusercontent.com/efahsl/scrap-tv-feed/refs/heads/main/catalog-fullUrls-720p.json";
@@ -16,10 +17,12 @@ const API_URL =
 interface Movie {
   id: string;
   title: string;
+  description: string;
   images: {
     poster_16x9: string;
     thumbnail_450x253: string;
   };
+  sources: { type: string; url: string }[];
 }
 
 const isWeb = Platform.OS === "web";
@@ -43,8 +46,8 @@ export default function HomeScreen() {
     ? Math.max(
         1,
         Math.floor(
-          (screenWidth - CONTAINER_PADDING * 2) / (WEB_ITEM_WIDTH + ITEM_GAP)
-        )
+          (screenWidth - CONTAINER_PADDING * 2) / (WEB_ITEM_WIDTH + ITEM_GAP),
+        ),
       )
     : 1;
 
@@ -93,7 +96,16 @@ export default function HomeScreen() {
   };
 
   const handlePress = (movie: Movie) => {
-    console.log("Selected movie:", movie.title, movie.id);
+    router.push({
+      pathname: "/movie/[id]",
+      params: {
+        id: movie.id,
+        title: movie.title,
+        description: movie.description,
+        banner: movie.images.poster_16x9,
+        videoUrl: movie.sources[0]?.url ?? "",
+      },
+    });
   };
 
   // Handle keyboard navigation for grid

@@ -6,7 +6,19 @@ import { StatusBar } from "expo-status-bar";
 export default function RootLayout() {
   return (
     <>
-      <Stack screenOptions={{ headerShown: false }} />
+      <Stack>
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="movie/[id]"
+          options={{
+            headerShown: true,
+            headerTransparent: true,
+            headerTitle: "",
+            headerTintColor: "white",
+            headerBackTitle: "Back",
+          }}
+        />
+      </Stack>
       <StatusBar style="light" />
     </>
   );

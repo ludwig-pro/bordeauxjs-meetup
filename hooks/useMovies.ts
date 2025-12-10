@@ -6,10 +6,12 @@ const API_URL =
 export interface Movie {
   id: string;
   title: string;
+  description: string;
   images: {
     poster_16x9: string;
     thumbnail_450x253: string;
   };
+  sources: { type: string; url: string }[];
 }
 
 export function useMovies() {
