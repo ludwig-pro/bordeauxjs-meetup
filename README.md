@@ -50,7 +50,17 @@ npx expo install expo-mcp --dev
 > EXPO_UNSTABLE_MCP_SERVER=1 npx expo start
 > ```
 
-### 6. Configuration pour le Web
+### 6. Génération des fichiers AGENTS.md / CLAUDE.md
+
+Ces fichiers fournissent le contexte du projet aux agents IA (Claude Code, Cursor, etc.).
+
+**Prompt à utiliser dans Claude Code :**
+
+```
+Génère un fichier AGENTS.md et CLAUDE.md pour ce projet Expo en utilisant Expo MCP
+```
+
+### 7. Configuration pour le Web
 
 ```bash
 npx expo install react-dom react-native-web
