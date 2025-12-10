@@ -2733,7 +2733,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-navigation/native@npm:^7.1.8":
+"@react-navigation/native@npm:^7.1.25, @react-navigation/native@npm:^7.1.8":
   version: 7.1.25
   resolution: "@react-navigation/native@npm:7.1.25"
   dependencies:
@@ -4048,6 +4048,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "bordeauxjs-meetup@workspace:."
   dependencies:
+    "@react-navigation/native": "npm:^7.1.25"
     "@types/react": "npm:~19.1.0"
     "@types/react-dom": "npm:^19"
     "@types/react-native-web": "npm:^0"

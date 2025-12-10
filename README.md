@@ -238,3 +238,43 @@ Crée un écran DetailsScreen accessible via la navigation Stack quand l'utilisa
 - Ajouter description: string
 - Ajouter sources: { type: string; url: string }[]
 ```
+
+### 6. Navigation Tabs (Mobile) + Sidebar (Web)
+
+```
+Ajoute une bottom tab bar sur mobile et une sidebar fixe sur web (compatible Expo Go, sans dépendances natives).
+
+**Pages :**
+- Home (grille de films existante)
+- Search (placeholder)
+- Watchlist (placeholder)
+
+**Structure app/ :**
+- Créer un groupe (tabs) avec _layout.tsx, index.tsx, search.tsx, watchlist.tsx
+- movie/[id] reste hors du groupe (push par-dessus les tabs)
+
+**Layout (tabs)/_layout.tsx :**
+- Utiliser Platform.OS pour switcher entre Tabs (mobile) et Sidebar custom (web)
+- Mobile : Tabs avec tabBarStyle backgroundColor #121212, icônes Ionicons (home, search, bookmark)
+- Web : WebDrawer wrapper avec Slot pour le contenu
+
+**WebDrawer component :**
+- Créer components/WebDrawer.tsx
+- Header avec burger menu (icône "menu") qui toggle le drawer
+- Drawer animé en slide depuis la gauche (Animated.Value + translateX)
+- Overlay semi-transparent qui ferme le drawer au clic
+- Bouton close (icône "close") dans le drawer
+- Liste de liens avec usePathname() pour highlight actif
+- Navigation avec router.push() + fermeture auto du drawer
+- Animation 250ms avec Animated.parallel pour slide + overlay
+
+**Root _layout.tsx :**
+- Stack.Screen name="(tabs)" au lieu de "index"
+- movie/[id] garde sa config header transparent
+
+**Composants placeholder :**
+- SearchScreen : texte "Search" centré sur fond #121212
+- WatchlistScreen : texte "My Watchlist" centré sur fond #121212
+
+**Note :** Pas de dépendances natives supplémentaires, compatible Expo Go.
+```
