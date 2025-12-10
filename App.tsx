@@ -1,13 +1,13 @@
 import "./global.css";
 
 import { StatusBar } from "expo-status-bar";
-import { Text, View } from "react-native";
+import HomeScreen from "./components/HomeScreen";
 
 export default function App() {
   return (
-    <View className="flex-1 bg-white items-center justify-center">
-      <Text className="text-lg font-bold text-red-500">Hello Uniwind!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <>
+      <HomeScreen />
+      <StatusBar style="light" />
+    </>
   );
 }

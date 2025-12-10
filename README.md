@@ -127,3 +127,43 @@ yarn ios
 # Web
 yarn web
 ```
+
+## Code
+
+### 1. Home screen
+
+```
+Crée un composant HomeScreen dans components/HomeScreen.tsx avec un texte placeholder "Home Screen" centré.
+Remplace le contenu de App.tsx pour afficher HomeScreen en plein écran.
+Utilise uniwind pour le styling.
+```
+
+### 2. Movie content grid
+
+```
+Mets à jour HomeScreen pour afficher une grille de films :
+
+**Données :**
+- Fetch depuis : https://raw.githubusercontent.com/efahsl/scrap-tv-feed/refs/heads/main/catalog-fullUrls-720p.json
+- Structure : { items: [...] } - les films sont dans data.items
+- Utilise images.thumbnail_450x253 (pas poster)
+
+**Affichage :**
+- Header "Latest Releases" au-dessus de la grille
+- Images 16:9 dans un FlatList avec expo-image
+- Background sombre (#121212), StatusBar light
+- Bordure blanche 4px sur l'élément focusé (web)
+- Espacement suffisant entre éléments pour que la bordure ne soit pas clippée
+
+**Responsive :**
+- Mobile (native) : liste verticale, images pleine largeur
+- Desktop (web) : grille responsive avec numColumns calculé selon la largeur écran
+
+**Interactions :**
+- Console.log du film sélectionné au press
+- Focus automatique sur le premier élément au chargement (web)
+- Navigation clavier avec les flèches (←→↑↓) pour déplacer le focus dans la grille (web)
+- tabIndex sur chaque élément pour la navigation au clavier
+
+Utilise Platform.OS === "web" pour détecter la plateforme.
+```
