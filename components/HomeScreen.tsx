@@ -103,6 +103,7 @@ export default function HomeScreen() {
         title: movie.title,
         description: movie.description,
         banner: movie.images.poster_16x9,
+        thumbnail: movie.images.thumbnail_450x253,
         videoUrl: movie.sources[0]?.url ?? "",
       },
     });

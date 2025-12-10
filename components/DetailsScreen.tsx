@@ -4,21 +4,43 @@ import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { BlurView } from "expo-blur";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Ionicons } from "@expo/vector-icons";
+import { useWatchlist } from "../contexts/WatchlistContext";
+import { Movie } from "../hooks/useMovies";
 
 interface DetailsScreenProps {
+  id: string;
   banner: string;
+  thumbnail: string;
   title: string;
   description: string;
   videoUrl: string;
 }
 
 export default function DetailsScreen({
+  id,
   banner,
+  thumbnail,
   title,
   description,
   videoUrl,
 }: DetailsScreenProps) {
   const insets = useSafeAreaInsets();
+  const { isInWatchlist, toggleWatchlist } = useWatchlist();
+
+  const inWatchlist = isInWatchlist(id);
+
+  // Reconstruct movie object for watchlist
+  const movie: Movie = {
+    id,
+    title,
+    description,
+    images: {
+      poster_16x9: banner,
+      thumbnail_450x253: thumbnail,
+    },
+    sources: [{ type: "mp4", url: videoUrl }],
+  };
 
   const handlePlay = () => {
     router.push({
@@ -31,8 +53,8 @@ export default function DetailsScreen({
     });
   };
 
-  const handleAddToWatchlist = () => {
-    console.log("Add to watchlist button pressed");
+  const handleToggleWatchlist = () => {
+    toggleWatchlist(movie);
   };
 
   return (
@@ -60,16 +82,26 @@ export default function DetailsScreen({
             <View className="flex-row gap-3">
               <Pressable
                 onPress={handlePlay}
-                className="flex-1 bg-white py-3 rounded-lg items-center"
+                className="flex-1 bg-white py-3 rounded-lg items-center flex-row justify-center"
               >
-                <Text className="text-black font-semibold text-base">Play</Text>
+                <Ionicons name="play" size={20} color="black" />
+                <Text className="text-black font-semibold text-base ml-2">
+                  Play
+                </Text>
               </Pressable>
               <Pressable
-                onPress={handleAddToWatchlist}
-                className="flex-1 bg-gray-700 py-3 rounded-lg items-center"
+                onPress={handleToggleWatchlist}
+                className={`flex-1 py-3 rounded-lg items-center flex-row justify-center ${
+                  inWatchlist ? "bg-green-600" : "bg-gray-700"
+                }`}
               >
-                <Text className="text-white font-semibold text-base">
-                  Add to Watchlist
+                <Ionicons
+                  name={inWatchlist ? "checkmark" : "bookmark-outline"}
+                  size={20}
+                  color="white"
+                />
+                <Text className="text-white font-semibold text-base ml-2">
+                  {inWatchlist ? "In Watchlist" : "Watchlist"}
                 </Text>
               </Pressable>
             </View>

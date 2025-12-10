@@ -2,10 +2,11 @@ import "../global.css";
 
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { WatchlistProvider } from "../contexts/WatchlistContext";
 
 export default function RootLayout() {
   return (
-    <>
+    <WatchlistProvider>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
@@ -27,6 +28,6 @@ export default function RootLayout() {
         />
       </Stack>
       <StatusBar style="light" />
-    </>
+    </WatchlistProvider>
   );
 }

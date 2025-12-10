@@ -278,3 +278,42 @@ Ajoute une bottom tab bar sur mobile et une sidebar fixe sur web (compatible Exp
 
 **Note :** Pas de dépendances natives supplémentaires, compatible Expo Go.
 ```
+
+### 7. Search & Watchlist avec persistance
+
+```
+Implémente les features Search et Watchlist avec persistance (compatible Expo Go).
+
+**Storage :**
+- Utiliser @react-native-async-storage/async-storage (compatible Expo Go, web + mobile)
+- Installer avec : npx expo install @react-native-async-storage/async-storage
+
+**WatchlistContext :**
+- Créer contexts/WatchlistContext.tsx avec un Provider + hook useWatchlist()
+- État partagé : watchlist (Movie[]), loading (boolean)
+- Fonctions : addToWatchlist, removeFromWatchlist, isInWatchlist, toggleWatchlist
+- Persistance automatique dans AsyncStorage (clé "watchlist")
+- Wrapper l'app avec WatchlistProvider dans _layout.tsx
+
+**SearchScreen :**
+- TextInput avec icône search (Ionicons) et bouton clear
+- Filtrage en temps réel par titre OU description (case-insensitive, useMemo)
+- FlatList avec thumbnail (120x68) + titre + description (2 lignes max)
+- États vides : "Search for movies..." (pas de query) / "No movies found" (aucun résultat)
+- Navigation vers movie/[id] au tap avec tous les params (id, banner, thumbnail, title, description, videoUrl)
+
+**WatchlistScreen :**
+- Header "My Watchlist" + compteur de films
+- FlatList même layout que SearchScreen
+- Bouton suppression (trash rouge) sur chaque item
+- État vide : "Your watchlist is empty"
+
+**DetailsScreen :**
+- Modifier handlePlay pour naviguer vers video/[id]
+- Connecter le bouton Watchlist au context useWatchlist()
+- Toggle visuel : "Watchlist" (gris, icône bookmark-outline) ↔ "In Watchlist" (vert, icône checkmark)
+- Passer thumbnail dans les params de navigation (pour reconstruire l'objet Movie)
+
+**Navigation params à ajouter partout :**
+- thumbnail: movie.images.thumbnail_450x253 (en plus de banner)
+```
