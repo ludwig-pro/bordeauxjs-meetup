@@ -1,4 +1,5 @@
 import { View, Text, Pressable } from "react-native";
+import { router } from "expo-router";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { BlurView } from "expo-blur";
@@ -15,11 +16,19 @@ export default function DetailsScreen({
   banner,
   title,
   description,
+  videoUrl,
 }: DetailsScreenProps) {
   const insets = useSafeAreaInsets();
 
   const handlePlay = () => {
-    console.log("Play button pressed");
+    router.push({
+      pathname: "/video/[id]",
+      params: {
+        id: "player",
+        videoUrl: videoUrl,
+        title: title,
+      },
+    });
   };
 
   const handleAddToWatchlist = () => {
