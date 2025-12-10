@@ -50,6 +50,12 @@ npx expo install expo-mcp --dev
 > EXPO_UNSTABLE_MCP_SERVER=1 npx expo start
 > ```
 
+### 6. Configuration pour le Web
+
+```bash
+npx expo install react-dom react-native-web
+```
+
 ## Lancer le projet
 
 ```bash
